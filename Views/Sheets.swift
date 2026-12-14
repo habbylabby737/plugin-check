@@ -227,22 +227,71 @@ struct ConfirmView: View {
     }
 }
 
+private struct LoginPreference: View {
+    let service: StartAtLogin?
+    let watching: Bool
+    @State private var status: StartAtLogin.Status?
+    @State private var changeFailed = false
+
+    private var hint: String {
+        if service == nil { return "Startup is unavailable in the demo." }
+        if changeFailed { return "Couldn’t change startup. Check the permissions on your LaunchAgents folder." }
+        switch status {
+        case .misplaced:
+            return "Move Plugin Check.app to Applications and open it there to enable startup."
+        case .conflict:
+            return "A different login item uses this filename. Plugin Check left it untouched."
+        case .inaccessible:
+            return "Couldn’t read your LaunchAgents folder. Check its permissions and reopen this panel."
+        case .off:
+            return "Turn this on to open Plugin Check quietly when you sign in to your Mac."
+        case .on:
+            return watching
+                ? "Set for your next Mac sign-in. Quitting keeps it closed until then."
+                : "Startup leaves automatic checks paused. Turn on watching to resume alerts."
+        case nil:
+            return "Checking startup settings…"
+        }
+    }
+
+    private func update(_ enabled: Bool) {
+        guard let service, status?.editable == true else { return }
+        do {
+            try service.setEnabled(enabled)
+            changeFailed = false
+        } catch {
+            changeFailed = true
+        }
+        status = service.status
+        if status?.editable != true { changeFailed = false }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Toggle(
+                "Start in the background at login",
+                isOn: Binding(get: { status == .on }, set: update)
+            ).toggleStyle(.switch).disabled(status?.editable != true)
+            Text(hint).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        }
+        .onAppear { status = service?.status }
+    }
+}
+
 struct WatchSettings: View {
     @ObservedObject var store: PluginStore
     @Environment(\.dismiss) var dismiss
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 15) {
             Label("Automatic checks", systemImage: "bell.badge").font(.title2.bold())
             Toggle(
                 "Watch for account switches",
                 isOn: Binding(get: { store.watching }, set: { store.setMonitoring($0) })
             ).toggleStyle(.switch)
             Text(
-                "Plugin Check refreshes the full directory when Codex changes accounts and once a day while running. A first scan sets a quiet baseline. Later checks compare each account with its own history."
+                "Checks run when you switch accounts and daily while the app is running. The first scan for each account stays quiet. You can close the window and reopen it from the Dock."
             ).fixedSize(horizontal: false, vertical: true)
-            Text(
-                "Closing the window keeps checks running. Click the Dock icon to reopen it. Quitting stops monitoring until the next launch."
-            ).fixedSize(horizontal: false, vertical: true).foregroundStyle(.secondary)
+            LoginPreference(service: store.demo ? nil : .current, watching: store.watching)
             Toggle(
                 "Show Plugin Check in the menu bar",
                 isOn: Binding(get: { store.showMenu }, set: { store.setMenu($0) })
@@ -254,7 +303,7 @@ struct WatchSettings: View {
                 Text(store.watching ? store.notificationStatus : "Paused").foregroundStyle(.secondary)
             }
             Text(
-                "An alert groups new listings, missing installations and plugins that leave the catalog. Alerts use the account number. Access can change with your plan or workspace."
+                "Alerts group new listings, missing installations and listings that disappear. They use your account number."
             ).fixedSize(horizontal: false, vertical: true)
             Toggle(
                 "Hide plugin names in future alerts",

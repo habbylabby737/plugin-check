@@ -44,6 +44,14 @@ macOS 14 or later. Live inventory requires a compatible Codex CLI signed in with
 
 Get the universal ZIP and checksum from [Releases](https://github.com/habbylabby737/plugin-check/releases/latest). Unzip it, move **Plugin Check.app** to Applications, and open it. The release has an ad hoc signature with no Apple Developer ID or notarization. macOS may block a downloaded copy. You can build the source locally using the commands below.
 
+### Start quietly at login
+
+1. Put **Plugin Check.app** in `/Applications` and open it from there.
+2. Open **Automatic checks** and turn on **Start in the background at login**. Leave **Watch for account switches** on and allow notifications if you want alerts.
+3. At your next Mac sign-in, Plugin Check starts without opening a window. Click its Dock icon to see your inventory.
+
+Startup is optional and off by default. If macOS asks for permission, review the entry under **System Settings → General → Login Items**. **Quit** keeps the app closed for the rest of that session unless you reopen it. Turn the switch off before moving or deleting the app. See [the exact login file and how to remove it](docs/PRIVACY.md).
+
 ### Try the demo
 
 With a recent Xcode or Apple Command Line Tools installation, run the following in Terminal.
@@ -65,7 +73,7 @@ The demo runs with sample accounts, no CLI calls and no install actions. Try **C
 | **⇧⌘R · Find new** | Refresh the signed-in directory, versions and availability. The first full scan can take a few minutes. |
 | **⌘1 through ⌘5** | Jump to Overview, All plugins, Compare, Saved setups or History. |
 | **Keep on both** | Star just the plugins you care about. **Star installed** starts with every enabled account plugin. |
-| **Automatic checks** | Pause checks, enable the menu bar icon, or hide plugin names in future notifications. |
+| **Automatic checks** | Pause checks, start at login, show the menu bar icon or hide plugin names in alerts. |
 | **More actions** | Export a CSV of the inventory or explore the interactive demo. |
 
 ## What a result means

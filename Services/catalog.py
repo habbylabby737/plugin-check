@@ -96,7 +96,7 @@ class Codex:
                     "clientInfo": {
                         "name": "plugin_check_local",
                         "title": "Plugin Check",
-                        "version": "2.0.0",
+                        "version": "2.0.1",
                     },
                     "capabilities": {"experimentalApi": True},
                 },

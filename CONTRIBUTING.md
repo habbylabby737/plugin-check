@@ -14,7 +14,7 @@ Use macOS 14 or later with a recent Swift compiler, the macOS SDK, and Apple’s
 (cd dist && shasum -a 256 -c SHA256SUMS.txt)
 ```
 
-- `test.sh` runs the inventory simulations and Swift model checks. The tests substitute synthetic catalog data for installation calls.
+- `test.sh` runs the inventory simulations and Swift model checks. The tests use synthetic catalog data. Startup checks use a temporary home directory and never register a login job.
 - `test_ui.sh` exercises view state and renders the app offscreen to `.build/previews/`. Run it from a logged-in macOS session. No windows are brought forward. It produces a native-architecture build, so run the universal build last.
 - `package_release.py` checks the public bundle ID, resources, file list, both architectures and signatures, then extracts the archive and compares the files. The archive and checksum go in `dist/`.
 - `./script/build_icon.sh` regenerates the app icon from the Swift drawing source. Use it only when changing the icon.
@@ -26,7 +26,7 @@ Use macOS 14 or later with a recent Swift compiler, the macOS SDK, and Apple’s
 | `App/` | AppKit lifecycle, menu commands and offscreen rendering |
 | `Models/` | Catalog records, exact public-page matching, portable setups, watch timing, sample accounts |
 | `Stores/` | Session state, selection, filtering, import and export |
-| `Services/` | Local Codex adapter, monitoring, notification delivery and optional menu bar |
+| `Services/` | Local Codex adapter, monitoring, notification delivery, optional startup and menu bar |
 | `Views/` | SwiftUI window, comparison, history, setup review and detail sheets |
 | `Tests/` | Offline tests for Swift and Python |
 | `Resources/` | Bundle metadata, icon and dated web-page matches |
@@ -37,6 +37,7 @@ Use macOS 14 or later with a recent Swift compiler, the macOS SDK, and Apple’s
 2. An incomplete directory, changed identity or ambiguous listing must keep the affected entry out of the install shortcut. No background code may call the install path.
 3. Treat imported setup files as data. Only a verified listing from the active account can supply an installation target.
 4. The inventory is account-specific. A public page, local cache folder or search result alone cannot establish installation state.
+5. Startup must require an explicit choice. Reading settings or opening the demo must never change a login item. Keep the login job limited to a single quiet launch.
 
 ## Live checks
 

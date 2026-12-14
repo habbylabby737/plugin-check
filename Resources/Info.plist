@@ -4,8 +4,8 @@
 <key>CFBundleExecutable</key><string>PluginCheck</string>
 <key>CFBundleName</key><string>Plugin Check</string>
 <key>CFBundleIdentifier</key><string>io.github.plugincheck.mac</string>
-<key>CFBundleVersion</key><string>20</string>
-<key>CFBundleShortVersionString</key><string>2.0.0</string>
+<key>CFBundleVersion</key><string>21</string>
+<key>CFBundleShortVersionString</key><string>2.0.1</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>PluginCheck.icns</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>

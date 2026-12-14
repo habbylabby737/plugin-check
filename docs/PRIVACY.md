@@ -21,6 +21,14 @@ The files are local, unencrypted app data. Other software with access to your ma
 
 To start over, quit Plugin Check and move its Application Support folder somewhere private. That also resets the history used to recognize changes. You can remove saved setups individually from the **…** menu in Saved setups. Removing a setup leaves installed plugins alone.
 
+## Optional startup at login
+
+**Start in the background at login** is off by default. Enabling it writes one local file at `~/Library/LaunchAgents/io.github.plugincheck.mac.start-at-login.plist`.
+
+At graphical sign-in, this job checks whether the installed copy is running. If needed, it opens `/Applications/Plugin Check.app` in the background once. The file contains the app identifier, the fixed path and the launch instructions. It contains no ChatGPT account details, plugin data or credentials. The setting does not unpause monitoring or grant notification permissions.
+
+Turn off the switch to remove the matching file. If the app has already been deleted, use Finder’s **Go → Go to Folder** with `~/Library/LaunchAgents`, inspect the file above and move just that file to the Trash. Changes apply at the next sign-in. A different file at the same path or a symbolic link is left alone by the app.
+
 ## Exports and imports
 
 - **Setup JSON** contains the format number, plugin names and catalog IDs. It omits the label you chose, dates, versions, login details and permissions.
